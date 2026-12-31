@@ -7,6 +7,9 @@ A Fabric mod for Minecraft 1.21.1 (Java 21) about a forgotten civilization burie
 - Resonant Crystal block and item registration.
 - Echo Compass that searches a 24-block radius for the nearest Resonant Crystal and reports its offset.
 - Memory Lantern item registration.
+- Five ancient civilization building blocks: Ancient Stone Bricks, Carved Ancient Stone, Resonant Lamp, Memory Glass, and Ancient Metal Block.
+- Blockstates, block/item models, loot tables, English names, and crafting recipes for the ancient building palette.
+- A detailed eight-build structure blueprint in `docs/STRUCTURE_BLUEPRINTS.md`.
 - Crafting recipes for both relics.
 - Resonant Crystal block loot table.
 - Configured and placed feature definitions for deep Resonant Crystal ore generation.
