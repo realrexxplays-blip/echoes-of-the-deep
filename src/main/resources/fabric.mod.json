@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "echoesofthedeep",
+  "version": "${version}",
+  "name": "Echoes of the Deep",
+  "description": "Descend into a forgotten subterranean civilization, uncover its memories, and restore its ancient resonance.",
+  "authors": ["realrexxplays"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.echoesofthedeep.EchoesOfTheDeep"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
