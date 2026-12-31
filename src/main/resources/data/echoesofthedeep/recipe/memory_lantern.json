@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" E ", "SLS", " S "],
+  "key": {
+    "E": { "item": "minecraft:echo_shard" },
+    "S": { "item": "minecraft:amethyst_shard" },
+    "L": { "item": "minecraft:soul_lantern" }
+  },
+  "result": { "id": "echoesofthedeep:memory_lantern", "count": 1 }
+}
