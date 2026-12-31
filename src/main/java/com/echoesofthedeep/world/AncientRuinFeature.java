@@ -45,11 +45,15 @@ public final class AncientRuinFeature extends Feature<DefaultFeatureConfig> {
 
         buildShell(world, origin, radius);
         buildPillars(world, origin, radius);
-        switch (random.nextInt(5)) {
+        switch (random.nextInt(9)) {
             case 0 -> buildArchive(world, origin, radius);
             case 1 -> buildLaboratory(world, origin, radius);
             case 2 -> buildRailStation(world, origin, radius);
             case 3 -> buildVault(world, origin, radius);
+            case 4 -> buildPalaceHall(world, origin, radius);
+            case 5 -> buildCastleKeep(world, origin, radius);
+            case 6 -> buildCathedral(world, origin, radius);
+            case 7 -> buildCapitalForum(world, origin, radius);
             default -> buildResonanceHall(world, origin, radius);
         }
         buildEntrance(world, origin, radius);
@@ -170,6 +174,77 @@ public final class AncientRuinFeature extends Feature<DefaultFeatureConfig> {
         for (int[] d : new int[][]{{-8,0},{8,0},{0,-8},{0,8}}) {
             set(world,o.add(d[0],-4,d[1]),Blocks.IRON_BARS.getDefaultState());
             set(world,o.add(d[0],-3,d[1]),ModBlocks.RESONANT_LAMP.getDefaultState());
+        }
+    }
+
+
+    private static void buildPalaceHall(StructureWorldAccess world, BlockPos o, int r) {
+        // Symmetric throne hall with a raised dais, flanking galleries, and royal columns.
+        for (int x=-7;x<=7;x++) for (int z=-5;z<=5;z++) {
+            if (Math.abs(x)==7 || Math.abs(z)==5) set(world,o.add(x,-4,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+        }
+        for (int x : new int[]{-6,-3,3,6}) {
+            for (int y=-4;y<=3;y++) set(world,o.add(x,y,-4),ModBlocks.ANCIENT_STONE_BRICKS.getDefaultState());
+            set(world,o.add(x,3,-4),ModBlocks.RESONANT_LAMP.getDefaultState());
+        }
+        for (int x=-3;x<=3;x++) for (int z=1;z<=4;z++) set(world,o.add(x,-5,z),ModBlocks.ANCIENT_METAL_BLOCK.getDefaultState());
+        set(world,o.add(0,-4,4),ModBlocks.RESONANT_CRYSTAL.getDefaultState());
+        for (int x=-8;x<=8;x++) set(world,o.add(x,3,-8),ModBlocks.MEMORY_GLASS.getDefaultState());
+    }
+
+    private static void buildCastleKeep(StructureWorldAccess world, BlockPos o, int r) {
+        // Compact keep, battlements, four corner towers, and an inner courtyard.
+        for (int x=-8;x<=8;x++) for (int z=-8;z<=8;z++) {
+            if (Math.abs(x)==8 || Math.abs(z)==8) {
+                for (int y=-5;y<=3;y++) set(world,o.add(x,y,z),ModBlocks.ANCIENT_STONE_BRICKS.getDefaultState());
+                if ((x+z)%2==0) set(world,o.add(x,4,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+            }
+        }
+        for (int x : new int[]{-7,7}) for (int z : new int[]{-7,7}) {
+            for (int y=-5;y<=5;y++) set(world,o.add(x,y,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+            set(world,o.add(x,5,z),ModBlocks.RESONANT_LAMP.getDefaultState());
+        }
+        for (int x=-3;x<=3;x++) for (int z=-3;z<=3;z++) {
+            if (Math.abs(x)==3 || Math.abs(z)==3) set(world,o.add(x,-5,z),ModBlocks.ANCIENT_METAL_BLOCK.getDefaultState());
+        }
+    }
+
+    private static void buildCathedral(StructureWorldAccess world, BlockPos o, int r) {
+        // Long nave, transepts, side-aisle columns, and a luminous apse.
+        for (int z=-9;z<=9;z++) for (int x=-4;x<=4;x++) {
+            if (Math.abs(x)==4) {
+                set(world,o.add(x,-5,z),ModBlocks.ANCIENT_STONE_BRICKS.getDefaultState());
+                for (int y=-4;y<=3;y+=3) set(world,o.add(x,y,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+            }
+        }
+        for (int x=-9;x<=9;x++) {
+            set(world,o.add(x,-5,0),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+            set(world,o.add(x,-5,1),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+        }
+        for (int z : new int[]{-7,-3,3,7}) for (int x : new int[]{-3,3}) {
+            for (int y=-4;y<=3;y++) set(world,o.add(x,y,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+            set(world,o.add(x,3,z),ModBlocks.RESONANT_LAMP.getDefaultState());
+        }
+        for (int x=-2;x<=2;x++) set(world,o.add(x,-4,9),ModBlocks.MEMORY_GLASS.getDefaultState());
+        set(world,o.add(0,-4,-8),ModBlocks.RESONANT_CRYSTAL.getDefaultState());
+    }
+
+    private static void buildCapitalForum(StructureWorldAccess world, BlockPos o, int r) {
+        // Public forum with four radial avenues, fountain-like crystal monument, and civic lamps.
+        for (int arm=-r+2;arm<=r-2;arm++) {
+            for (int width=-2;width<=2;width++) {
+                set(world,o.add(width,-5,arm),ModBlocks.ANCIENT_STONE_BRICKS.getDefaultState());
+                set(world,o.add(arm,-5,width),ModBlocks.ANCIENT_STONE_BRICKS.getDefaultState());
+            }
+        }
+        for (int x=-5;x<=5;x++) for (int z=-5;z<=5;z++) {
+            if (Math.abs(x)==5 || Math.abs(z)==5) set(world,o.add(x,-5,z),ModBlocks.CARVED_ANCIENT_STONE.getDefaultState());
+        }
+        set(world,o.add(0,-4,0),ModBlocks.RESONANT_CRYSTAL.getDefaultState());
+        set(world,o.add(0,-3,0),ModBlocks.RESONANT_LAMP.getDefaultState());
+        for (int[] d : new int[][]{{-9,-9},{9,-9},{-9,9},{9,9}}) {
+            set(world,o.add(d[0],-5,d[1]),ModBlocks.ANCIENT_METAL_BLOCK.getDefaultState());
+            set(world,o.add(d[0],-4,d[1]),ModBlocks.RESONANT_LAMP.getDefaultState());
         }
     }
 
