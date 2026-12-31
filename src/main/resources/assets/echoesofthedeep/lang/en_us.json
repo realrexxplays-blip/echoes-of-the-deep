@@ -3,5 +3,10 @@
   "item.echoesofthedeep.echo_compass": "Echo Compass",
   "item.echoesofthedeep.memory_lantern": "Memory Lantern",
   "item.echoesofthedeep.echo_compass.found": "Resonance found: %1$s blocks away (Δx %2$s, Δy %3$s, Δz %4$s).",
-  "item.echoesofthedeep.echo_compass.no_signal": "The compass is silent. No Resonant Crystal answers within 24 blocks."
+  "item.echoesofthedeep.echo_compass.no_signal": "The compass is silent. No Resonant Crystal answers within 24 blocks.",
+  "block.echoesofthedeep.ancient_stone_bricks": "Ancient Stone Bricks",
+  "block.echoesofthedeep.carved_ancient_stone": "Carved Ancient Stone",
+  "block.echoesofthedeep.resonant_lamp": "Resonant Lamp",
+  "block.echoesofthedeep.memory_glass": "Memory Glass",
+  "block.echoesofthedeep.ancient_metal_block": "Ancient Metal Block"
 }
