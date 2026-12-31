@@ -12,6 +12,10 @@ import net.minecraft.world.gen.GenerationStep;
  * Hooks the data-driven Resonant Crystal ore feature into Overworld generation.
  */
 public final class ModWorldGeneration {
+    private static final RegistryKey<net.minecraft.world.gen.feature.PlacedFeature> ANCIENT_RUIN =
+            RegistryKey.of(RegistryKeys.PLACED_FEATURE,
+                    Identifier.of(EchoesOfTheDeep.MOD_ID, "ancient_ruin"));
+
     private static final RegistryKey<net.minecraft.world.gen.feature.PlacedFeature> RESONANT_CRYSTAL_ORE =
             RegistryKey.of(RegistryKeys.PLACED_FEATURE,
                     Identifier.of(EchoesOfTheDeep.MOD_ID, "resonant_crystal_ore"));
@@ -24,6 +28,11 @@ public final class ModWorldGeneration {
                 GenerationStep.Feature.UNDERGROUND_ORES,
                 RESONANT_CRYSTAL_ORE
         );
-        EchoesOfTheDeep.LOGGER.info("Added Resonant Crystal ore generation to Overworld biomes.");
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Feature.UNDERGROUND_STRUCTURES,
+                ANCIENT_RUIN
+        );
+        EchoesOfTheDeep.LOGGER.info("Added Resonant Crystal ore and ancient ruin generation to Overworld biomes.");
     }
 }
