@@ -50,3 +50,14 @@ These are the canonical build specifications for the first structure-generation 
 - Never replace bedrock, portal blocks, or player-placed blocks.
 - Use structure-specific palettes and loot tables; avoid repeating the same room layout.
 - The first implementation milestone is the block palette and asset registration. The above are design specifications, not yet generated structure templates.
+
+
+## Implemented procedural archetypes (initial in-game generation)
+The registered `ancient_ruin` feature now randomly builds one of five compact underground room types:
+- Resonance hall: circular dais, crystal focus, four resonant aisle lamps, and carved pillars.
+- Archive: four book galleries, reading lectern, memory-glass trim, and balcony lighting.
+- Laboratory: metal containment frame, memory-glass experiment floor, crystal focus, and control details.
+- Railway station: central minecart rail, platform edges, station supports, and resonant platform lamps.
+- Vault: concentric metal security rings, central crystal pedestal, barred access points, and warning lights.
+
+These are real procedural feature layouts, not pre-rendered images or NBT templates. The larger city-scale buildings listed above remain a later generation milestone.
