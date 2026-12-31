@@ -8,6 +8,9 @@ A Fabric mod for Minecraft 1.21.1 (Java 21) about a forgotten civilization burie
 - Echo Compass that searches a 24-block radius for the nearest Resonant Crystal and reports its offset.
 - Memory Lantern item registration.
 - Five ancient civilization building blocks: Ancient Stone Bricks, Carved Ancient Stone, Resonant Lamp, Memory Glass, and Ancient Metal Block.
+- Procedural Ancient Ruin world-generation feature: a supported underground stone hall with carved pillars, a resonant centerpiece, lamps, and an entry stair.
+- Configured and placed feature data hooks the ruin into Overworld underground structure generation (rare placement between Y -48 and -24).
+- Crafting recipes and localized names for the ancient building palette.
 - Blockstates, block/item models, loot tables, English names, and crafting recipes for the ancient building palette.
 - A detailed eight-build structure blueprint in `docs/STRUCTURE_BLUEPRINTS.md`.
 - Crafting recipes for both relics.
@@ -40,7 +43,7 @@ The distributable JAR is produced in `build/libs/`.
 ## Planned next systems
 
 - Underground biome-source integration and cave terrain shaping.
-- Ancient civilization structures and structure placement.
+- Expanded multi-building districts (capital, palace, castle, library, laboratory, railway, cathedral, and vault) built from the first procedural ruin foundation.
 - Region-specific blocks, vegetation, mobs, loot, sounds, and progression.
 - Discovery Journal, restoration events, and Resonance energy systems.
 
