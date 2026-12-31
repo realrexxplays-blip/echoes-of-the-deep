@@ -1,6 +1,7 @@
 package com.echoesofthedeep.registry;
 
 import com.echoesofthedeep.EchoesOfTheDeep;
+import com.echoesofthedeep.item.EchoCompassItem;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -17,7 +18,7 @@ public final class ModItems {
     public static final Item ECHO_COMPASS = Registry.register(
             Registries.ITEM,
             Identifier.of(EchoesOfTheDeep.MOD_ID, "echo_compass"),
-            new Item(new Item.Settings().maxCount(1))
+            new EchoCompassItem(new Item.Settings().maxCount(1))
     );
 
     public static final Item MEMORY_LANTERN = Registry.register(
