@@ -4,6 +4,7 @@ import com.echoesofthedeep.registry.ModBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.StructureWorldAccess;
@@ -31,14 +32,21 @@ public final class AncientRuinFeature extends Feature<DefaultFeatureConfig> {
         Random random = context.getRandom();
         int radius = 10 + random.nextInt(4);
 
-        // Only build in solid, dry underground terrain; refuse protected blocks.
-        for (int x = -radius - 1; x <= radius + 1; x += 2) {
-            for (int z = -radius - 1; z <= radius + 1; z += 2) {
-                for (int y = -HALF_HEIGHT; y <= HALF_HEIGHT; y += 2) {
+        // Validate the entire footprint, including the entrance apron. Checking
+        // every block prevents carving into caves, fluids, portals, or valuable
+        // non-stone blocks and avoids partial ruins at chunk/world boundaries.
+        int footprint = radius + 5;
+        for (int x = -footprint; x <= footprint; x++) {
+            for (int z = -footprint; z <= footprint; z++) {
+                for (int y = -HALF_HEIGHT; y <= HALF_HEIGHT; y++) {
                     BlockState state = world.getBlockState(origin.add(x, y, z));
-                    if (state.isOf(Blocks.WATER) || state.isOf(Blocks.LAVA)
-                            || state.isOf(Blocks.BEDROCK) || state.isOf(Blocks.END_PORTAL)
-                            || state.isOf(Blocks.NETHER_PORTAL)) return false;
+                    if (!state.isIn(BlockTags.BASE_STONE_OVERWORLD)
+                            || state.getFluidState().isStill() == false
+                            || state.isOf(Blocks.BEDROCK)
+                            || state.isOf(Blocks.END_PORTAL)
+                            || state.isOf(Blocks.NETHER_PORTAL)) {
+                        return false;
+                    }
                 }
             }
         }
