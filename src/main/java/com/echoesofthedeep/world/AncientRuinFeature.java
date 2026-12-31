@@ -41,7 +41,7 @@ public final class AncientRuinFeature extends Feature<DefaultFeatureConfig> {
                 for (int y = -HALF_HEIGHT; y <= HALF_HEIGHT; y++) {
                     BlockState state = world.getBlockState(origin.add(x, y, z));
                     if (!state.isIn(BlockTags.BASE_STONE_OVERWORLD)
-                            || state.getFluidState().isStill() == false
+                            || !state.getFluidState().isEmpty()
                             || state.isOf(Blocks.BEDROCK)
                             || state.isOf(Blocks.END_PORTAL)
                             || state.isOf(Blocks.NETHER_PORTAL)) {
