@@ -1,7 +1,7 @@
 {
   "block.echoesofthedeep.resonant_crystal": "Resonant Crystal",
-  "item.echoesofthedeep.resonant_crystal": "Resonant Crystal",
   "item.echoesofthedeep.echo_compass": "Echo Compass",
   "item.echoesofthedeep.memory_lantern": "Memory Lantern",
-  "item.echoesofthedeep.echo_compass.ping": "The compass releases a quiet resonance..."
+  "item.echoesofthedeep.echo_compass.found": "Resonance found: %1$s blocks away (Δx %2$s, Δy %3$s, Δz %4$s).",
+  "item.echoesofthedeep.echo_compass.no_signal": "The compass is silent. No Resonant Crystal answers within 24 blocks."
 }
