@@ -1,18 +1,44 @@
 # Echoes of the Deep
 
-A Fabric mod for Minecraft 1.21.1 that explores a forgotten subterranean civilization, its lost memories, and the ancient resonance that powered it.
+A Fabric mod for Minecraft 1.21.1 (Java 21) about a forgotten civilization buried beneath the Overworld.
 
-## Development
+## Implemented foundation
 
-- Minecraft: 1.21.1
-- Loader: Fabric
-- Java: 21
-- Mod ID: `echoesofthedeep`
+- Resonant Crystal block and item registration.
+- Echo Compass that searches a 24-block radius for the nearest Resonant Crystal and reports its offset.
+- Memory Lantern item registration.
+- Crafting recipes for both relics.
+- Resonant Crystal block loot table.
+- Configured and placed feature definitions for deep Resonant Crystal ore generation.
+- Eight data-driven biome definitions:
+  - Crystal Hollows
+  - Forgotten Gardens
+  - Sunken Depths
+  - Ashen Kingdom
+  - Silent Expanse
+  - Hollow Kingdom
+  - Mechanical Abyss
+  - Frozen Below
 
-## Vision
+## Important world-generation status
 
-Explore eight distinct underground regions, discover remnants of a vanished civilization, recover artifacts, uncover conflicting memories, and restore ancient systems whose consequences reshape the world above.
+The eight biome registry definitions are present as datapack resources. They are not yet selected by an active dimension biome source, so they will not naturally appear in ordinary Overworld exploration until that integration is implemented. The Resonant Crystal ore feature is hooked into Overworld biome generation.
 
-## Status
+## Build
 
-Project foundation in progress. The repository will be expanded in tested milestones.
+Requirements: Java 21 and Gradle. Run:
+
+```sh
+gradle build --no-daemon
+```
+
+The distributable JAR is produced in `build/libs/`.
+
+## Planned next systems
+
+- Underground biome-source integration and cave terrain shaping.
+- Ancient civilization structures and structure placement.
+- Region-specific blocks, vegetation, mobs, loot, sounds, and progression.
+- Discovery Journal, restoration events, and Resonance energy systems.
+
+This project is in active development; the current repository is not yet a finished playable mod.
